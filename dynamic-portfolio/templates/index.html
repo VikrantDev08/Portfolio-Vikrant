@@ -603,6 +603,65 @@ a:focus-visible, button:focus-visible {
     margin: 2rem 1rem 3rem;
     padding: 1.5rem 1.1rem;
   }
+  .hero-split {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.identity-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: 24px 20px;
+  border-radius: 20px;
+  background: rgba(12, 14, 24, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+}
+
+.profile-avatar {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 3px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  display: block;
+}
+
+.identity-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.identity-name,
+.identity-detail {
+  margin: 0;
+}
+
+.hero-main {
+  min-width: 0;
+}
+
+@media (max-width: 820px) {
+  .hero-split {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -727,30 +786,42 @@ a:focus-visible, button:focus-visible {
 <div class="page-shell">
   <div class="screen">
     <main class="hero">
-      <a class="pill" href="#skills">
-        <span class="chip">Live</span>
-        <span class="pill-label" id="profile-title">CSE Undergrad & Developer</span>
-        <svg viewBox="0 0 9.5 8" fill="none" aria-hidden="true">
-          <path d="M0.7 4H8.8M5.6 0.75 8.85 4 5.6 7.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-      <img
-        src="{{ url_for('static', filename='profile.jpg') }}"
-        alt="Vikrant profile photo"
-        class="profile-avatar"
-      />
-      <h1>
-        <span class="ln"><span class="ln-i" id="profile-name">Loading profile...</span></span>
-        <span class="ln"><span class="ln-i">Building from first principles</span></span>
-      </h1>
+      <div class="hero-split">
+     <!-- Part 1: Photo + Student Identity -->
+     <aside class="identity-card" aria-label="Student Profile">
+       <img
+         src="{{ url_for('static', filename='profile.jpg') }}"
+          alt="Vikrant Kumar Singh profile photo"
+          class="profile-avatar"
+       />
+        <div class="identity-meta">
+          <p class="identity-name"><strong>Name:</strong> Vikrant Kumar Singh</p>
+          <p class="identity-detail"><strong>Department:</strong> Computer Science and Engineering (1st Year)</p>
+          <p class="identity-detail"><strong>College:</strong> University of Visvesvaraya College of Engineering</p>
+         </div>
+     </aside>
 
-      <p id="profile-bio">Fetching content from /api/portfolio...</p>
+    <!-- Part 2: Dynamic Portfolio Hero -->
+      <div class="hero-main">
+       <a class="pill" href="#skills">
+         <span class="chip">Live</span>
+         <span class="pill-label" id="profile-title">CSE Undergrad &amp; Developer</span>
+        </a>
 
-      <div class="cta">
-        <a class="btn ghost" href="#projects">View Projects</a>
-        <a class="btn solid" id="last-cta" href="/admin">Edit in Admin</a>
-      </div>
-    </main>
+       <h1>
+         <span class="ln"><span class="ln-i" id="profile-name">Loading profile...</span></span>
+         <span class="ln"><span class="ln-i">Building from first principles</span></span>
+       </h1>
+
+        <p id="profile-bio">Fetching content from /api/portfolio...</p>
+
+        <div class="cta">
+          <a class="btn_ghost" href="#projects">View Projects</a>
+          <a class="btn_solid" href="/admin">Edit in Admin</a>
+        </div>
+     </div>
+   </div>
+  </main>
   </div>
 
   <section class="portfolio-sections">
