@@ -567,32 +567,22 @@ a:focus-visible, button:focus-visible {
     panes.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
-  // Strip "Intermediate" text and attach simple SVG logos to skills after portfolio.js renders
-  var skillIcons = {
-    python: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity="0.22"/><path d="M12 5a4 4 0 0 0-4 4v2h7v1.5H7.5A2.5 2.5 0 0 0 5 15v1a3 3 0 0 0 3 3h1v-2.5A2.5 2.5 0 0 1 11.5 14H15a3 3 0 0 0 3-3V9a4 4 0 0 0-4-4h-2Z"/></svg>',
-    c: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M15 9.5a4 4 0 1 0 0 5"/></svg>',
-    html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg>'
-  };
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+  link.addEventListener('click', function () {
+    var id = link.getAttribute('href').slice(1);
+    if (!id) return;
+    var target = document.getElementById(id);
+    if (!target) return;
+    var pane = target.classList.contains('reveal') ? target : target.closest('.reveal');
+    if (pane) pane.classList.add('is-visible');
+  });
+});
+  
 
-  function polishSkills() {
-    var container = document.getElementById('skills-container');
-    if (!container) return;
-    container.querySelectorAll('li').forEach(function (li) {
-      var raw = (li.textContent || '').replace(/intermediate/gi, '').trim();
-      var key = raw.toLowerCase();
-      var icon = key.indexOf('python') !== -1 ? skillIcons.python
-        : (key.indexOf('html') !== -1 || key.indexOf('css') !== -1 || key.indexOf('js') !== -1) ? skillIcons.html
-        : skillIcons.c;
-      li.classList.add('pill-item');
-      li.innerHTML = '<span class="skill-logo">' + icon + '</span><span class="skill-label">' + raw + '</span>';
-    });
-  }
+  
 
   var skillsEl = document.getElementById('skills-container');
-  if (skillsEl && 'MutationObserver' in window) {
-    new MutationObserver(polishSkills).observe(skillsEl, { childList: true, subtree: true });
-  }
-  setTimeout(polishSkills, 400);
+
 
   // Mobile menu toggle
   var bar = document.getElementById('top-bar');
