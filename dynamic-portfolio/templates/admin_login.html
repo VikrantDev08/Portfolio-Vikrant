@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Orbit — Admin Login</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 20% 20%, rgba(139, 108, 255, 0.22), transparent 45%), #05060c;
+      color: #fff;
+      font-family: "Inter", system-ui, sans-serif;
+    }
+    .card {
+      width: min(400px, 92vw);
+      padding: 28px;
+      border-radius: 22px;
+      background: rgba(14, 16, 30, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(18px);
+      display: grid;
+      gap: 14px;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(6, 8, 18, 0.78);
+      color: #fff;
+    }
+    button {
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 0;
+      background: #a7f3d0;
+      color: #06070c;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .error { color: #fca5a5; font-size: 0.9rem; margin: 0; }
+    a { color: #a7f3d0; text-decoration: none; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <form class="card" method="post" action="/admin/login">
+    <h1 style="margin:0;font-size:1.35rem;">Orbit Admin Login</h1>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <label>
+      Password
+      <input type="password" name="password" required autofocus autocomplete="current-password">
+    </label>
+    <button type="submit">Unlock Admin</button>
+    <a href="/">← Back to Portfolio</a>
+  </form>
+</body>
+</html>

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=block">
   <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
   <style>
+    .logout-form { margin: 0; display: inline-flex; }
     :root {
       --ink: #ffffff;
       --ink-sub: rgba(255, 255, 255, 0.72);
@@ -123,6 +124,13 @@
 <body>
   <div class="admin-shell">
     <header class="admin-top">
+      <div class="btn-row" style="margin:0;">
+        <a class="btn" href="/">← Live Site</a>
+        <button class="btn btn-primary" id="save-all-btn" type="button">Save Changes</button>
+        <form class="logout-form" method="post" action="/admin/logout">
+          <button class="btn" type="submit">Logout</button>
+        </form>
+      </div>
       <strong>Orbit Admin</strong>
       <nav class="admin-nav" aria-label="Admin sections">
         <a href="#sec-profile">Profile</a>
@@ -131,10 +139,6 @@
         <a href="#sec-achievements">Achievements</a>
         <a href="#sec-certificates">Certificates</a>
       </nav>
-      <div class="btn-row" style="margin:0;">
-        <a class="btn" href="/">← Live Site</a>
-        <button class="btn btn-primary" id="save-all-btn" type="button">Save Changes</button>
-      </div>
     </header>
 
     <div class="status-bar" id="admin-status" role="status">Ready.</div>
